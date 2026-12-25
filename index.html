@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор паролей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Генератор паролей</h1>
+    <p class="lead">Пароль создаётся прямо в браузере и нигде не сохраняется.</p>
+
+    <div class="display">
+      <output id="pw" class="pw" aria-live="off" title="Нажмите, чтобы скопировать"></output>
+      <div class="side">
+        <button id="regen" class="icon" type="button" aria-label="Сгенерировать заново" title="Сгенерировать заново">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="meter" aria-live="polite">
+      <div class="segs" id="segs"><i></i><i></i><i></i><i></i></div>
+      <div class="meter-text">
+        <b id="level">—</b>
+        <span id="detail"></span>
+      </div>
+    </div>
+
+    <button id="copy" class="copy" type="button">Копировать пароль</button>
+
+    <section class="opts">
+      <div class="len">
+        <label for="length">Длина</label>
+        <b id="lenVal">16</b>
+      </div>
+      <input id="length" type="range" min="6" max="64" value="16" aria-describedby="lenVal">
+
+      <fieldset class="chips">
+        <legend class="sr">Какие символы использовать</legend>
+        <label><input type="checkbox" id="lower" checked><span>abc</span></label>
+        <label><input type="checkbox" id="upper" checked><span>ABC</span></label>
+        <label><input type="checkbox" id="digits" checked><span>123</span></label>
+        <label><input type="checkbox" id="symbols" checked><span>!@#</span></label>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="ambig"> Без похожих символов (I, l, 1, O, 0, o)</label>
+      <p class="warn" id="warn" role="alert"></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
